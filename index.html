@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aprende a dominar la Inteligencia Artificial para marketing, negocios y startups. Curso en español para México.">
+  <title>IA Sin Límites — Domina la Inteligencia Artificial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --bg:        #060611;
+      --bg-alt:    #0a0a1e;
+      --fg:        #f1f5f9;
+      --fg-70:     rgba(241,245,249,0.7);
+      --fg-50:     rgba(241,245,249,0.5);
+      --fg-30:     rgba(241,245,249,0.3);
+      --border-40: rgba(255,255,255,0.08);
+      --border-60: rgba(255,255,255,0.12);
+      --surface:   rgba(6,6,17,0.6);
+      --primary:   #7c3aed;
+      --primary-l: #a78bfa;
+      --blue:      #2563eb;
+      --blue-l:    #60a5fa;
+      --cyan:      #06b6d4;
+      --green:     #22c55e;
+      --red:       #ef4444;
+      --amber:     #f59e0b;
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      font-size: 16px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    ul, ol { list-style: none; }
+
+    /* ── CANVAS background ── */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── LAYOUT ── */
+    .wrap { position: relative; z-index: 1; }
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .text-center { text-align: center; }
+
+    /* ── GRADIENT TEXT — from-primary via-primary/60 to-foreground/80 ── */
+    .gtext {
+      background: linear-gradient(to right, #a78bfa, rgba(124,58,237,0.55), rgba(241,245,249,0.8));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--fg-50);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 600;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 17px;
+      color: var(--fg-70);
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      transition: transform 0.075s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      min-height: 44px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:focus-visible { outline: 2px solid var(--primary-l); outline-offset: 3px; }
+    .btn:active { transform: scale(0.96) !important; }
+
+    /* ── Shiny button ── */
+    @property --gradient-angle {
+      syntax: "<angle>"; initial-value: 0deg; inherits: false;
+    }
+    @property --gradient-angle-offset {
+      syntax: "<angle>"; initial-value: 0deg; inherits: false;
+    }
+    @property --gradient-percent {
+      syntax: "<percentage>"; initial-value: 5%; inherits: false;
+    }
+    @property --gradient-shine {
+      syntax: "<color>"; initial-value: white; inherits: false;
+    }
+
+    .shiny-cta {
+      --shiny-cta-bg: #0d0b1a;
+      --shiny-cta-bg-subtle: #1a1530;
+      --shiny-cta-fg: #ffffff;
+      --shiny-cta-highlight: #7c3aed;
+      --shiny-cta-highlight-subtle: #a78bfa;
+      --animation: gradient-angle linear infinite;
+      --duration: 3s;
+      --shadow-size: 2px;
+      --transition: 800ms cubic-bezier(0.25, 1, 0.5, 1);
+
+      isolation: isolate;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      outline-offset: 4px;
+      border: 1px solid transparent;
+      border-radius: 360px;
+      color: var(--shiny-cta-fg);
+      background: linear-gradient(var(--shiny-cta-bg), var(--shiny-cta-bg)) padding-box,
+        conic-gradient(
+          from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
+          transparent,
+          var(--shiny-cta-highlight) var(--gradient-percent),
+          var(--gradient-shine) calc(var(--gradient-percent) * 2),
+          var(--shiny-cta-highlight) calc(var(--gradient-percent) * 3),
+          transparent calc(var(--gradient-percent) * 4)
+        ) border-box;
+      box-shadow: inset 0 0 0 1px var(--shiny-cta-bg-subtle);
+      transition: var(--transition);
+      transition-property: --gradient-angle-offset, --gradient-percent, --gradient-shine;
+    }
+    .shiny-cta::before,
+    .shiny-cta::after,
+    .shiny-cta span::before {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      inset-inline-start: 50%;
+      inset-block-start: 50%;
+      translate: -50% -50%;
+      z-index: -1;
+    }
+    .shiny-cta:active { translate: 0 1px; }
+    /* Dots pattern */
+    .shiny-cta::before {
+      --size: calc(100% - var(--shadow-size) * 3);
+      --position: 2px;
+      --space: calc(var(--position) * 2);
+      width: var(--size); height: var(--size);
+      background: radial-gradient(
+        circle at var(--position) var(--position),
+        white calc(var(--position) / 4), transparent 0
+      ) padding-box;
+      background-size: var(--space) var(--space);
+      background-repeat: space;
+      mask-image: conic-gradient(
+        from calc(var(--gradient-angle) + 45deg),
+        black, transparent 10% 90%, black
+      );
+      border-radius: inherit;
+      opacity: 0.4;
+      z-index: -1;
+    }
+    /* Inner shimmer */
+    .shiny-cta::after {
+      --animation: shimmer-btn linear infinite;
+      width: 100%; aspect-ratio: 1;
+      background: linear-gradient(-50deg, transparent, var(--shiny-cta-highlight), transparent);
+      mask-image: radial-gradient(circle at bottom, transparent 40%, black);
+      opacity: 0.6;
+    }
+    .shiny-cta span { z-index: 1; display: inline-flex; align-items: center; gap: 8px; }
+    .shiny-cta span::before {
+      --size: calc(100% + 1rem);
+      width: var(--size); height: var(--size);
+      box-shadow: inset 0 -1ex 2rem 4px var(--shiny-cta-highlight);
+      opacity: 0;
+      transition: opacity var(--transition);
+      animation: calc(var(--duration) * 1.5) breathe-btn linear infinite;
+    }
+    .shiny-cta,
+    .shiny-cta::before,
+    .shiny-cta::after {
+      animation: var(--animation) var(--duration),
+        var(--animation) calc(var(--duration) / 0.4) reverse paused;
+      animation-composition: add;
+    }
+    .shiny-cta:is(:hover, :focus-visible) {
+      --gradient-percent: 20%;
+      --gradient-angle-offset: 95deg;
+      --gradient-shine: var(--shiny-cta-highlight-subtle);
+    }
+    .shiny-cta:is(:hover, :focus-visible),
+    .shiny-cta:is(:hover, :focus-visible)::before,
+    .shiny-cta:is(:hover, :focus-visible)::after {
+      animation-play-state: running;
+    }
+    .shiny-cta:is(:hover, :focus-visible) span::before { opacity: 1; }
+
+    @keyframes gradient-angle { to { --gradient-angle: 360deg; } }
+    @keyframes shimmer-btn    { to { rotate: 360deg; } }
+    @keyframes breathe-btn    { from, to { scale: 1; } 50% { scale: 1.2; } }
+
+    /* When .btn and .shiny-cta are combined, shiny-cta owns padding/border/bg */
+    .btn.shiny-cta { padding: 14px 32px; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-lg.shiny-cta { padding: 16px 40px; }
+
+    /* ── Ghost/outline button ── */
+    .btn-outline {
+      background: var(--surface);
+      border: 1px solid var(--border-40);
+      color: var(--fg-70);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .btn-outline:hover { border-color: var(--border-60); background: rgba(255,255,255,0.06); color: var(--fg); }
+    .btn-lg { padding: 14px 36px; font-size: 13px; }
+
+    /* ── PILL / BADGE ── */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 100px;
+      border: 1px solid var(--border-40);
+      background: var(--surface);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--fg-70);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .pill-purple { border-color: rgba(124,58,237,0.3); background: rgba(124,58,237,0.1); color: var(--primary-l); }
+    .pill-green  { border-color: rgba(34,197,94,0.25);  background: rgba(34,197,94,0.08);  color: var(--green); }
+    .pill-amber  { border-color: rgba(245,158,11,0.25); background: rgba(245,158,11,0.08); color: var(--amber); }
+
+    /* ── GLASS CARD ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-40);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: var(--border-60); }
+
+    /* ── SECTION SPACING ── */
+    section { padding: 100px 0; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) both; }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.15s; }
+    .d3 { animation-delay: 0.25s; }
+    .d4 { animation-delay: 0.35s; }
+    .d5 { animation-delay: 0.45s; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up, .reveal { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+
+    /* ════════════════════════════════════════
+       NAV
+    ════════════════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 64px;
+      transition: background 0.3s, border-color 0.3s, backdrop-filter 0.3s;
+      border-bottom: 1px solid transparent;
+    }
+    nav.scrolled {
+      background: rgba(6,6,17,0.8);
+      border-color: var(--border-40);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .nav-logo {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-links a {
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--fg-70);
+      transition: color 0.15s, background 0.15s;
+    }
+    .nav-links a:hover { color: var(--fg); background: rgba(255,255,255,0.05); }
+    .nav-actions { display: none; align-items: center; gap: 8px; }
+    .nav-btn-sm { padding: 8px 18px; font-size: 12px; min-height: 36px; }
+
+    /* Hamburger */
+    .nav-ham {
+      width: 40px; height: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border-radius: 100px;
+      border: 1px solid var(--border-40);
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+    }
+    .nav-ham span {
+      display: block;
+      width: 16px; height: 1.5px;
+      background: var(--fg-70);
+      border-radius: 2px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .nav-ham.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-ham.open span:nth-child(2) { opacity: 0; }
+    .nav-ham.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 64px; left: 0; right: 0;
+      background: rgba(6,6,17,0.95);
+      border-bottom: 1px solid var(--border-40);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      padding: 16px 24px 24px;
+      z-index: 99;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--fg-70);
+      transition: background 0.15s, color 0.15s;
+    }
+    .mobile-menu a:hover { background: rgba(255,255,255,0.05); color: var(--fg); }
+    .mobile-cta { display: flex; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-40); }
+    .mobile-cta .btn { flex: 1; }
+
+    @media (min-width: 768px) {
+      .nav-links  { display: flex; }
+      .nav-actions { display: flex; }
+      .nav-ham    { display: none; }
+    }
+
+    /* ════════════════════════════════════════
+       HERO
+    ════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 0 80px;
+      position: relative;
+    }
+    .hero-content {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* Top badge */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 28px;
+      padding: 6px 18px 6px 6px;
+      border-radius: 100px;
+      border: 1px solid var(--border-40);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--fg-70);
+      transition: border-color 0.2s;
+    }
+    .hero-badge:hover { border-color: var(--border-60); }
+    .hero-badge-dot {
+      width: 24px; height: 24px;
+      border-radius: 100px;
+      background: rgba(124,58,237,0.2);
+      border: 1px solid rgba(124,58,237,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Sparkle SVG */
+    .icon-sparkle { color: var(--primary-l); }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin-bottom: 24px;
+    }
+    .hero-sub {
+      font-size: clamp(17px, 2.2vw, 22px);
+      color: var(--fg-70);
+      line-height: 1.65;
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+
+    /* Highlight pills row */
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+
+    /* Stats grid — exactly like GlowyWavesHero statsVariants */
+    .hero-stats {
+      width: 100%;
+      max-width: 700px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-radius: 20px;
+      border: 1px solid var(--border-40);
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      overflow: hidden;
+    }
+    .hero-stat {
+      padding: 24px 20px;
+      text-align: center;
+      border-right: 1px solid var(--border-40);
+    }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      color: var(--fg-50);
+      margin-bottom: 8px;
+    }
+    .hero-stat-value {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--fg);
+    }
+
+    /* Ambient glow blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(120px);
+    }
+    .blob-1 { width: 520px; height: 520px; top: -80px; left: 50%; transform: translateX(-50%); background: rgba(241,245,249,0.025); }
+    .blob-2 { width: 360px; height: 360px; bottom: 0; right: -60px; background: rgba(241,245,249,0.018); }
+    .blob-3 { width: 400px; height: 400px; top: 40%; left: 10%; background: rgba(124,58,237,0.018); }
+
+    /* ════════════════════════════════════════
+       LOGOS BAR
+    ════════════════════════════════════════ */
+    .logos-bar { padding: 0 0 80px; }
+    .logos-label {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      color: var(--fg-30);
+      margin-bottom: 24px;
+    }
+    .logos-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* ════════════════════════════════════════
+       STATS SECTION
+    ════════════════════════════════════════ */
+    .stats-section { padding: 60px 0; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 640px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-card {
+      padding: 32px 20px;
+      text-align: center;
+    }
+    .stat-card:hover { transform: translateY(-2px); }
+    .stat-number { font-size: 40px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .stat-label  { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.18em; color: var(--fg-50); }
+
+    /* ════════════════════════════════════════
+       MODULES
+    ════════════════════════════════════════ */
+    .modules-header { margin-bottom: 56px; }
+    .modules-grid {
+      display: grid;
+      gap: 12px;
+    }
+    @media (min-width: 640px)  { .modules-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .modules-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .module-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .module-card:hover { transform: translateY(-3px); }
+    .module-icon {
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+    .module-num {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--fg-50);
+      margin-bottom: 8px;
+    }
+    .module-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+    .module-desc {
+      font-size: 14px;
+      color: var(--fg-70);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+    .module-lessons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .module-lessons li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--fg-70);
+    }
+    .module-lessons li svg { flex-shrink: 0; margin-top: 2px; color: var(--primary-l); }
+
+    /* Bonus card */
+    .module-bonus {
+      border: 1px dashed rgba(34,197,94,0.3) !important;
+      background: rgba(34,197,94,0.03) !important;
+    }
+    .module-bonus .module-num { color: var(--green); }
+    .module-bonus .module-lessons li svg { color: var(--green); }
+
+    /* ════════════════════════════════════════
+       PRICING
+    ════════════════════════════════════════ */
+    .pricing-header { text-align: center; margin-bottom: 48px; }
+    .pricing-header .section-desc { margin: 0 auto; }
+
+    /* Toggle */
+    .toggle-wrap { display: flex; justify-content: center; margin-bottom: 48px; }
+    .toggle {
+      position: relative;
+      display: flex;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border-40);
+      border-radius: 100px;
+      padding: 4px;
+    }
+    .toggle-pill {
+      position: absolute;
+      top: 4px; left: 4px;
+      height: calc(100% - 8px);
+      background: rgba(124,58,237,0.22);
+      border: 1px solid rgba(124,58,237,0.4);
+      border-radius: 100px;
+      transition: transform 0.28s cubic-bezier(0.16,1,0.3,1), width 0.28s cubic-bezier(0.16,1,0.3,1);
+      z-index: 0;
+    }
+    .toggle button {
+      position: relative; z-index: 1;
+      background: none;
+      padding: 8px 20px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(241,245,249,0.4);
+      cursor: pointer;
+      transition: color 0.2s;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+    .toggle button[aria-pressed="true"] { color: var(--fg); }
+    .savings-tag {
+      display: inline-block;
+      margin-left: 6px;
+      background: rgba(34,197,94,0.15);
+      border: 1px solid rgba(34,197,94,0.25);
+      color: var(--green);
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      padding: 2px 7px;
+      border-radius: 100px;
+      vertical-align: middle;
+    }
+
+    /* Pricing grid */
+    .pricing-grid {
+      display: grid;
+      gap: 12px;
+      align-items: start;
+    }
+    @media (min-width: 768px) { .pricing-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .pricing-card { overflow: hidden; }
+    .pricing-card:hover { transform: translateY(-4px); }
+    .pricing-featured { border-color: rgba(124,58,237,0.4) !important; }
+
+    /* Border trail */
+    .trail-wrap { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+    .trail {
+      position: absolute;
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,58,237,0.7), transparent 70%);
+      offset-path: rect(0 auto auto 0 round 20px);
+      animation: trailMove 3s linear infinite;
+    }
+    @keyframes trailMove {
+      from { offset-distance: 0%; }
+      to   { offset-distance: 100%; }
+    }
+
+    .pc-head {
+      padding: 28px 28px 24px;
+      border-bottom: 1px solid var(--border-40);
+      background: rgba(255,255,255,0.02);
+      position: relative;
+    }
+    .pricing-featured .pc-head { background: rgba(124,58,237,0.06); }
+    .pc-body { padding: 24px 28px; flex: 1; }
+    .pc-foot { padding: 16px 28px 28px; }
+
+    .pc-name {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .pc-desc { font-size: 13px; color: var(--fg-50); margin-bottom: 20px; }
+    .pc-price { display: flex; align-items: baseline; gap: 6px; }
+    .pc-amount { font-size: 36px; font-weight: 600; letter-spacing: -0.02em; }
+    .pc-period { font-size: 13px; color: var(--fg-50); }
+    .pc-sub { font-size: 12px; color: var(--fg-50); margin-top: 4px; min-height: 18px; }
+
+    .popular-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--primary-l);
+      background: rgba(124,58,237,0.12);
+      border: 1px solid rgba(124,58,237,0.25);
+      border-radius: 100px;
+      padding: 3px 10px;
+      margin-bottom: 12px;
+    }
+
+    .feat-list { display: flex; flex-direction: column; gap: 10px; }
+    .feat-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--fg-70); }
+    .feat-list li svg { flex-shrink: 0; margin-top: 2px; }
+    .feat-list .no { color: rgba(241,245,249,0.25); }
+    .feat-dotted {
+      border-bottom: 1px dashed rgba(241,245,249,0.3);
+      cursor: help;
+      position: relative;
+    }
+    .feat-dotted::after {
+      content: attr(data-tip);
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15,15,30,0.95);
+      border: 1px solid var(--border-60);
+      backdrop-filter: blur(12px);
+      color: var(--fg-70);
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 8px 12px;
+      border-radius: 10px;
+      width: 220px;
+      text-align: center;
+      z-index: 10;
+    }
+    .feat-dotted:hover::after { display: block; }
+
+    .payment-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 40px;
+    }
+
+    /* ════════════════════════════════════════
+       INSTRUCTOR
+    ════════════════════════════════════════ */
+    .instructor-inner {
+      display: grid;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (min-width: 768px) { .instructor-inner { grid-template-columns: 1fr 1fr; } }
+
+    .inst-photo {
+      aspect-ratio: 1;
+      max-width: 380px;
+      width: 100%;
+      margin: 0 auto;
+      border-radius: 24px;
+      border: 1px solid var(--border-40);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 96px;
+      position: relative;
+      overflow: hidden;
+    }
+    .inst-photo::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 30%, rgba(124,58,237,0.15), transparent 60%);
+    }
+
+    .inst-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .inst-name {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .inst-role {
+      font-size: 14px;
+      color: var(--fg-50);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 20px;
+    }
+    .inst-bio {
+      font-size: 15px;
+      color: var(--fg-70);
+      line-height: 1.75;
+      margin-bottom: 12px;
+    }
+    .inst-stats {
+      display: flex;
+      gap: 0;
+      border-radius: 16px;
+      border: 1px solid var(--border-40);
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      overflow: hidden;
+      margin-top: 28px;
+    }
+    .inst-stat {
+      flex: 1;
+      padding: 16px 12px;
+      text-align: center;
+      border-right: 1px solid var(--border-40);
+    }
+    .inst-stat:last-child { border-right: none; }
+    .inst-stat-num { font-size: 24px; font-weight: 600; margin-bottom: 4px; }
+    .inst-stat-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; color: var(--fg-50); }
+
+    /* ════════════════════════════════════════
+       TESTIMONIALS
+    ════════════════════════════════════════ */
+    .testi-header { text-align: center; margin-bottom: 56px; }
+    .testi-header .section-desc { margin: 0 auto; }
+    .testi-grid {
+      display: grid;
+      gap: 12px;
+    }
+    @media (min-width: 640px)  { .testi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .testi-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .testi-card { padding: 24px; }
+    .testi-card:hover { transform: translateY(-2px); }
+    .stars { display: flex; gap: 3px; color: var(--amber); margin-bottom: 16px; }
+    .testi-text {
+      font-size: 14px;
+      color: var(--fg-70);
+      line-height: 1.7;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .author-av {
+      width: 40px; height: 40px;
+      border-radius: 100px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .author-name { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+    .author-role { font-size: 12px; color: var(--fg-50); }
+
+    /* ════════════════════════════════════════
+       FAQ
+    ════════════════════════════════════════ */
+    .faq-header { text-align: center; margin-bottom: 56px; }
+    .faq-header .section-desc { margin: 0 auto; }
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .faq-item { border-radius: 16px; overflow: hidden; border: 1px solid var(--border-40); }
+    .faq-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--fg);
+      text-align: left;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .faq-btn:hover { background: rgba(255,255,255,0.05); }
+    .faq-icon {
+      flex-shrink: 0;
+      width: 26px; height: 26px;
+      border-radius: 100px;
+      background: rgba(124,58,237,0.12);
+      border: 1px solid rgba(124,58,237,0.2);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.25s;
+    }
+    .faq-btn[aria-expanded="true"] .faq-icon { transform: rotate(45deg); background: rgba(124,58,237,0.2); }
+    .faq-body {
+      display: none;
+      padding: 0 20px 18px;
+      font-size: 14px;
+      color: var(--fg-70);
+      line-height: 1.7;
+      background: var(--surface);
+    }
+    .faq-body.open { display: block; }
+
+    /* ════════════════════════════════════════
+       CTA FINAL
+    ════════════════════════════════════════ */
+    .cta-section { padding: 80px 0 120px; }
+    .cta-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 56px 40px;
+      border-radius: 28px;
+      border: 1px solid var(--border-40);
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-inner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(124,58,237,0.12), transparent 60%);
+      pointer-events: none;
+    }
+    .cta-inner > * { position: relative; }
+    .cta-title {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      line-height: 1.18;
+    }
+    .cta-desc { font-size: 16px; color: var(--fg-70); line-height: 1.65; margin-bottom: 32px; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 24px; }
+    .cta-note {
+      font-size: 12px;
+      color: var(--fg-50);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    /* ════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════ */
+    footer {
+      border-top: 1px solid var(--border-40);
+      padding: 32px 0;
+      background: rgba(6,6,17,0.6);
+      backdrop-filter: blur(12px);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-logo { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+    .footer-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .footer-links a {
+      padding: 5px 12px;
+      border-radius: 100px;
+      font-size: 13px;
+      color: var(--fg-50);
+      transition: color 0.15s, background 0.15s;
+    }
+    .footer-links a:hover { color: var(--fg); background: rgba(255,255,255,0.05); }
+    .footer-copy { font-size: 12px; color: var(--fg-30); }
+
+    /* ── SR only ── */
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+  </style>
+</head>
+<body>
+
+<!-- Fixed canvas background -->
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+<div class="wrap">
+
+  <!-- ── NAV ── -->
+  <nav id="nav" aria-label="Navegación principal">
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo gtext" aria-label="IA Sin Límites — Inicio">IA Sin Límites</a>
+      <ul class="nav-links" role="list">
+        <li><a href="#modulos">Módulos</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#instructor">Instructor</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#precios" class="btn btn-outline nav-btn-sm">Iniciar sesión</a>
+        <a href="#precios" class="btn btn-primary nav-btn-sm">Inscríbete</a>
+      </div>
+      <button class="nav-ham" id="navHam" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menú móvil">
+    <a href="#modulos"    onclick="closeMobile()">Módulos</a>
+    <a href="#precios"    onclick="closeMobile()">Precios</a>
+    <a href="#instructor" onclick="closeMobile()">Instructor</a>
+    <a href="#faq"        onclick="closeMobile()">FAQ</a>
+    <div class="mobile-cta">
+      <a href="#precios" class="btn btn-outline" onclick="closeMobile()">Iniciar sesión</a>
+      <a href="#precios" class="btn btn-primary" onclick="closeMobile()">Inscríbete →</a>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ══════════════════════════════════
+         HERO
+    ══════════════════════════════════ -->
+    <section class="hero" aria-labelledby="hero-h1">
+      <!-- ambient blobs -->
+      <div class="blob blob-1" aria-hidden="true"></div>
+      <div class="blob blob-2" aria-hidden="true"></div>
+      <div class="blob blob-3" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-content">
+
+          <!-- Badge -->
+          <a href="#precios" class="hero-badge fade-up d1">
+            <span class="hero-badge-dot">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="icon-sparkle" aria-hidden="true"><path d="M12 2l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 13.6l-5 3.6 1.9-5.8L4 7.8h6.1z"/></svg>
+            </span>
+            Inscripciones abiertas · Primera generación
+          </a>
+
+          <!-- Headline -->
+          <h1 id="hero-h1" class="fade-up d2">
+            Domina la <span class="gtext">Inteligencia Artificial</span> y transforma tu futuro
+          </h1>
+
+          <!-- Sub -->
+          <p class="hero-sub fade-up d3">
+            Aprende a usar Claude, ChatGPT y otras IA para marketing, negocios y startups. Clases en vivo + material descargable + comunidad activa.
+          </p>
+
+          <!-- CTAs -->
+          <div class="hero-ctas fade-up d4">
+            <a href="#precios" class="btn shiny-cta btn-lg">
+              <span>
+                Empezar gratis
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+            </a>
+            <a href="#modulos" class="btn btn-outline btn-lg">Ver temario</a>
+          </div>
+
+          <!-- Highlight pills -->
+          <ul class="hero-pills fade-up d5" aria-label="Características">
+            <li class="pill">Sin experiencia previa</li>
+            <li class="pill">100% en español</li>
+            <li class="pill">Clases en vivo + grabadas</li>
+            <li class="pill">Acceso de por vida</li>
+          </ul>
+
+          <!-- Stats -->
+          <div class="hero-stats fade-up d5" aria-label="Estadísticas del curso">
+            <div class="hero-stat">
+              <div class="hero-stat-label">Módulos</div>
+              <div class="hero-stat-value">5</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-label">Lecciones</div>
+              <div class="hero-stat-value">30+</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-label">Acceso</div>
+              <div class="hero-stat-value">∞</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         LOGOS BAR
+    ══════════════════════════════════ -->
+    <section class="logos-bar" aria-label="Herramientas que aprenderás">
+      <div class="container">
+        <p class="logos-label">Herramientas que dominarás</p>
+        <div class="logos-row" role="list">
+          <span class="pill" role="listitem">Claude AI</span>
+          <span class="pill" role="listitem">ChatGPT</span>
+          <span class="pill" role="listitem">Gemini</span>
+          <span class="pill" role="listitem">Midjourney</span>
+          <span class="pill" role="listitem">n8n</span>
+          <span class="pill" role="listitem">Canva IA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         STATS
+    ══════════════════════════════════ -->
+    <section class="stats-section" aria-labelledby="stats-h">
+      <div class="container">
+        <h2 class="sr-only" id="stats-h">Números del curso</h2>
+        <div class="stats-grid">
+          <div class="stat-card card reveal">
+            <div class="stat-number gtext">5</div>
+            <div class="stat-label">Módulos completos</div>
+          </div>
+          <div class="stat-card card reveal">
+            <div class="stat-number gtext">30+</div>
+            <div class="stat-label">Lecciones en video</div>
+          </div>
+          <div class="stat-card card reveal">
+            <div class="stat-number gtext">100%</div>
+            <div class="stat-label">Aplicado a negocios</div>
+          </div>
+          <div class="stat-card card reveal">
+            <div class="stat-number gtext">∞</div>
+            <div class="stat-label">Acceso al material</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         MODULES
+    ══════════════════════════════════ -->
+    <section id="modulos" aria-labelledby="modules-h">
+      <div class="container">
+        <div class="modules-header">
+          <p class="eyebrow">Temario</p>
+          <h2 class="section-title" id="modules-h">Todo lo que vas a <span class="gtext">aprender</span></h2>
+          <p class="section-desc">De cero a experto en IA práctica. Cada módulo incluye ejercicios reales que puedes aplicar desde el primer día.</p>
+        </div>
+        <div class="modules-grid">
+
+          <article class="module-card card reveal">
+            <div class="module-icon" style="background:rgba(124,58,237,0.15);" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>
+            </div>
+            <p class="module-num">Módulo 1</p>
+            <h3 class="module-title">Fundamentos de IA</h3>
+            <p class="module-desc">Entiende cómo funciona la IA sin tecnicismos y descubre por qué es la herramienta más poderosa del siglo.</p>
+            <ul class="module-lessons" aria-label="Lecciones">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Qué es la IA y cómo funciona</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Mitos vs. realidades en 2025</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Claude vs. ChatGPT vs. Gemini</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Claude Chat, Code y Cowork</li>
+            </ul>
+          </article>
+
+          <article class="module-card card reveal">
+            <div class="module-icon" style="background:rgba(37,99,235,0.15);" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </div>
+            <p class="module-num">Módulo 2</p>
+            <h3 class="module-title">El Arte de los Prompts</h3>
+            <p class="module-desc">Aprende a comunicarte con la IA de forma efectiva. Un buen prompt vale más que cualquier herramienta.</p>
+            <ul class="module-lessons" aria-label="Lecciones">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Qué es un prompt y por qué importa</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Estructura de prompts efectivos</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Tu biblioteca personal de prompts</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Prompts para distintos objetivos</li>
+            </ul>
+          </article>
+
+          <article class="module-card card reveal">
+            <div class="module-icon" style="background:rgba(6,182,212,0.15);" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+            </div>
+            <p class="module-num">Módulo 3</p>
+            <h3 class="module-title">IA para Marketing</h3>
+            <p class="module-desc">Crea copys, estrategias de contenido e imágenes que convierten, 10× más rápido que antes.</p>
+            <ul class="module-lessons" aria-label="Lecciones">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Copys para redes sociales</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Emails de venta que convierten</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Estrategia de contenido mensual</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Imágenes con Midjourney y DALL-E</li>
+            </ul>
+          </article>
+
+          <article class="module-card card reveal">
+            <div class="module-icon" style="background:rgba(245,158,11,0.12);" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+            </div>
+            <p class="module-num">Módulo 4</p>
+            <h3 class="module-title">IA para tu Negocio</h3>
+            <p class="module-desc">Valida ideas, crea planes de negocio y automatiza tareas repetitivas para escalar sin contratar.</p>
+            <ul class="module-lessons" aria-label="Lecciones">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Validar una idea de negocio</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Crear un plan de negocio básico</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Automatizar tareas repetitivas</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Herramientas gratuitas para hoy</li>
+            </ul>
+          </article>
+
+          <article class="module-card card reveal">
+            <div class="module-icon" style="background:rgba(124,58,237,0.2);" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <p class="module-num">Módulo 5</p>
+            <h3 class="module-title">Habilidades Avanzadas</h3>
+            <p class="module-desc">Lo que diferencia a quienes usan IA de quienes realmente la dominan a nivel profesional.</p>
+            <ul class="module-lessons" aria-label="Lecciones">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Skills, Conectores y MCP</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Agentes de IA: qué son y para qué</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Casos de uso reales en negocios</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Automatización avanzada con n8n</li>
+            </ul>
+          </article>
+
+          <article class="module-card card module-bonus reveal">
+            <div class="module-icon" style="background:rgba(34,197,94,0.12);" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+            </div>
+            <p class="module-num">Bonus Exclusivo</p>
+            <h3 class="module-title">Material Extra</h3>
+            <p class="module-desc">Recursos adicionales para los alumnos que completan el programa completo.</p>
+            <ul class="module-lessons" aria-label="Contenido bonus">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Plantillas de prompts por industria</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Grabaciones de sesiones en vivo</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Grupo privado de alumnos</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         PRICING
+    ══════════════════════════════════ -->
+    <section id="precios" aria-labelledby="pricing-h">
+      <div class="container">
+        <div class="pricing-header">
+          <p class="eyebrow">Precios</p>
+          <h2 class="section-title" id="pricing-h">Elige tu plan y <span class="gtext">empieza hoy</span></h2>
+          <p class="section-desc">Sin contratos, sin sorpresas. Precios en pesos mexicanos.</p>
+        </div>
+
+        <!-- Toggle -->
+        <div class="toggle-wrap">
+          <div class="toggle" role="group" aria-label="Modalidad de pago">
+            <div class="toggle-pill" id="togglePill" aria-hidden="true"></div>
+            <button id="btnUnico"  onclick="setPricing('unico')"  aria-pressed="true">Pago único</button>
+            <button id="btnCuotas" onclick="setPricing('cuotas')" aria-pressed="false">3 cuotas <span class="savings-tag">Sin interés</span></button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+
+          <!-- FREE -->
+          <div class="pricing-card card reveal" style="display:flex;flex-direction:column;">
+            <div class="pc-head">
+              <p class="pc-name">Gratuito</p>
+              <p class="pc-desc">Para probar el curso sin compromiso</p>
+              <div class="pc-price">
+                <span class="pc-amount gtext">$0</span>
+                <span class="pc-period">MXN</span>
+              </div>
+            </div>
+            <div class="pc-body">
+              <ul class="feat-list" aria-label="Incluye">
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary-l)" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>2 lecciones de muestra</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary-l)" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Acceso a la comunidad</li>
+                <li class="no"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Material descargable</li>
+                <li class="no"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Videos grabados completos</li>
+                <li class="no"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Clases en vivo</li>
+              </ul>
+            </div>
+            <div class="pc-foot">
+              <a href="#" class="btn shiny-cta" style="width:100%;"><span>Empezar gratis</span></a>
+            </div>
+          </div>
+
+          <!-- BASIC (featured) -->
+          <div class="pricing-card card pricing-featured reveal" style="display:flex;flex-direction:column;position:relative;">
+            <div class="trail-wrap" aria-hidden="true"><div class="trail"></div></div>
+            <div class="pc-head">
+              <div class="popular-badge" id="basicPopular">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                Popular
+              </div>
+              <p class="pc-name">Básico</p>
+              <p class="pc-desc">Curso completo grabado + material</p>
+              <div class="pc-price">
+                <span class="pc-amount gtext" id="basicPrice">$1,490</span>
+                <span class="pc-period" id="basicPeriod">MXN</span>
+              </div>
+              <p class="pc-sub" id="basicSub"></p>
+            </div>
+            <div class="pc-body">
+              <ul class="feat-list" aria-label="Incluye">
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary-l)" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Todos los módulos grabados (30+ videos)</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary-l)" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Material descargable completo</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary-l)" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span class="feat-dotted" data-tip="Más de 50 plantillas listas para usar en tu negocio">Plantillas de prompts</span></li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary-l)" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Acceso de por vida al material</li>
+                <li class="no"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Clases en vivo con el instructor</li>
+              </ul>
+            </div>
+            <div class="pc-foot">
+              <a href="#" class="btn shiny-cta" style="width:100%;" id="basicBtn"><span>Comprar — $1,490 MXN</span></a>
+            </div>
+          </div>
+
+          <!-- PREMIUM -->
+          <div class="pricing-card card reveal" style="display:flex;flex-direction:column;">
+            <div class="pc-head">
+              <p class="pc-name">Premium</p>
+              <p class="pc-desc">Todo lo anterior + clases en vivo y VIP</p>
+              <div class="pc-price">
+                <span class="pc-amount gtext" id="premiumPrice">$2,990</span>
+                <span class="pc-period" id="premiumPeriod">MXN</span>
+              </div>
+              <p class="pc-sub" id="premiumSub"></p>
+            </div>
+            <div class="pc-body">
+              <ul class="feat-list" aria-label="Incluye">
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary-l)" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Todo el plan Básico incluido</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary-l)" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span class="feat-dotted" data-tip="Sesiones semanales en vivo donde puedes preguntar en tiempo real">Clases en vivo por Zoom / Meet</span></li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary-l)" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Retroalimentación personalizada</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary-l)" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span class="feat-dotted" data-tip="Comunidad privada con acceso directo al instructor y networking">Grupo VIP de alumnos</span></li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary-l)" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Constancia de finalización</li>
+              </ul>
+            </div>
+            <div class="pc-foot">
+              <a href="#" class="btn shiny-cta" style="width:100%;" id="premiumBtn"><span>Comprar — $2,990 MXN</span></a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Payment methods -->
+        <div class="payment-row" aria-label="Métodos de pago">
+          <span class="pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            Tarjeta crédito / débito
+          </span>
+          <span class="pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Transferencia SPEI
+          </span>
+          <span class="pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3h18v18H3z"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            Efectivo OXXO
+          </span>
+        </div>
+        <p style="text-align:center;margin-top:12px;font-size:12px;color:var(--fg-30);text-transform:uppercase;letter-spacing:0.18em;">
+          Pagos seguros · Mercado Pago
+        </p>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         INSTRUCTOR
+    ══════════════════════════════════ -->
+    <section id="instructor" aria-labelledby="inst-h">
+      <div class="container">
+        <div class="instructor-inner">
+
+          <div class="inst-photo" aria-label="Foto del instructor Ian Núñez" role="img">
+            <span style="font-size:64px;font-weight:700;letter-spacing:-0.03em;background:linear-gradient(135deg,#a78bfa,rgba(124,58,237,0.5),rgba(241,245,249,0.7));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative;z-index:1;">IN</span>
+          </div>
+
+          <div class="reveal">
+            <p class="eyebrow">Tu instructor</p>
+            <div class="inst-pills">
+              <span class="pill pill-purple">IA Enthusiast</span>
+              <span class="pill pill-green">Marketing Digital</span>
+            </div>
+            <h2 class="inst-name" id="inst-h">Ian Núñez</h2>
+            <p class="inst-role">Fundador de IA Sin Límites · Especialista en IA Aplicada</p>
+            <p class="inst-bio">
+              Apasionado por la tecnología y el emprendimiento, he dedicado los últimos años a explorar cómo la Inteligencia Artificial puede transformar negocios reales en México y Latinoamérica. Mi enfoque es siempre práctico: nada de teoría que no puedas aplicar mañana mismo.
+            </p>
+            <p class="inst-bio">
+              Este curso nació de querer enseñar exactamente lo que yo uso todos los días en proyectos reales, sin rodeos y en español.
+            </p>
+            <div class="inst-stats" aria-label="Datos del instructor">
+              <div class="inst-stat">
+                <div class="inst-stat-num gtext">5+</div>
+                <div class="inst-stat-label">Años en tecnología</div>
+              </div>
+              <div class="inst-stat">
+                <div class="inst-stat-num gtext">100%</div>
+                <div class="inst-stat-label">Enfoque práctico</div>
+              </div>
+              <div class="inst-stat">
+                <div class="inst-stat-num gtext">MX</div>
+                <div class="inst-stat-label">Basado en México</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         TESTIMONIALS
+    ══════════════════════════════════ -->
+    <section id="testimonios" aria-labelledby="testi-h">
+      <div class="container">
+        <div class="testi-header">
+          <p class="eyebrow">Testimonios</p>
+          <h2 class="section-title" id="testi-h">Lo que dicen <span class="gtext">nuestros alumnos</span></h2>
+          <p class="section-desc">Personas reales que ya están aplicando la IA en su día a día.</p>
+        </div>
+        <div class="testi-grid">
+
+          <article class="testi-card card reveal">
+            <div class="stars" aria-label="5 de 5 estrellas">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="testi-text">"Nunca pensé que podría usar IA en mi negocio de ropa. Ahora genero todos mis copys y estrategia de contenido con Claude en minutos. El ROI es increíble."</p>
+            <div class="testi-author">
+              <div class="author-av" style="background:linear-gradient(135deg,#7c3aed,#2563eb);" aria-hidden="true">MR</div>
+              <div>
+                <p class="author-name">María Rodríguez</p>
+                <p class="author-role">Dueña de boutique · CDMX</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="testi-card card reveal">
+            <div class="stars" aria-label="5 de 5 estrellas">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="testi-text">"Soy freelancer de marketing y el módulo de prompts me cambió la vida. Entrego proyectos 3 veces más rápido y cobro más. No hay excusa para no tomarlo."</p>
+            <div class="testi-author">
+              <div class="author-av" style="background:linear-gradient(135deg,#06b6d4,#2563eb);" aria-hidden="true">CL</div>
+              <div>
+                <p class="author-name">Carlos López</p>
+                <p class="author-role">Freelancer · Guadalajara</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="testi-card card reveal">
+            <div class="stars" aria-label="5 de 5 estrellas">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="testi-text">"Tenía miedo de que fuera muy técnico, pero Ian explica todo clarísimo. Pude automatizar cotizaciones de mi negocio en la primera semana. ¡Increíble!"</p>
+            <div class="testi-author">
+              <div class="author-av" style="background:linear-gradient(135deg,#7c3aed,#06b6d4);" aria-hidden="true">SP</div>
+              <div>
+                <p class="author-name">Sofía Pérez</p>
+                <p class="author-role">Contadora independiente · Monterrey</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         FAQ
+    ══════════════════════════════════ -->
+    <section id="faq" aria-labelledby="faq-h">
+      <div class="container">
+        <div class="faq-header">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 class="section-title" id="faq-h">¿Tienes <span class="gtext">dudas?</span></h2>
+          <p class="section-desc">Las preguntas más comunes antes de inscribirse.</p>
+        </div>
+        <div class="faq-list">
+
+          <div class="faq-item">
+            <button class="faq-btn" aria-expanded="false" aria-controls="faq-1">
+              ¿Necesito experiencia previa en tecnología?
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="faq-body" id="faq-1">No, para nada. El curso está diseñado desde cero para personas sin conocimientos técnicos. Si sabes usar un celular y navegar por internet, estás listo para empezar.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-btn" aria-expanded="false" aria-controls="faq-2">
+              ¿Las clases son en vivo o grabadas?
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="faq-body" id="faq-2">Depende del plan. El Básico incluye todos los videos grabados para que aprendas a tu ritmo. El Premium añade clases en vivo por Zoom o Meet donde puedes hacer preguntas en tiempo real.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-btn" aria-expanded="false" aria-controls="faq-3">
+              ¿Puedo pagar en OXXO o con transferencia?
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="faq-body" id="faq-3">Sí. Aceptamos tarjeta de crédito/débito, transferencia SPEI y efectivo en OXXO, todo procesado de forma segura a través de Mercado Pago.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-btn" aria-expanded="false" aria-controls="faq-4">
+              ¿Dan certificado al terminar?
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="faq-body" id="faq-4">Entregamos una constancia de finalización (plan Premium). Somos una escuela nueva así que no es un certificado universitario, pero sí avala tu aprendizaje. Lo que más vale es el conocimiento aplicado que te llevas.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-btn" aria-expanded="false" aria-controls="faq-5">
+              ¿Por cuánto tiempo tengo acceso?
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="faq-body" id="faq-5">Una vez que compras cualquier plan de pago, tienes acceso de por vida al material descargable y a los videos grabados. Puedes revisarlo las veces que necesites.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-btn" aria-expanded="false" aria-controls="faq-6">
+              ¿Qué pasa si ya pagué el curso directamente contigo?
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="faq-body" id="faq-6">Si tomaste el curso directamente con el instructor, también tendrás acceso al material aquí. Solo escríbenos y coordinamos tu acceso sin problema.</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+         CTA FINAL
+    ══════════════════════════════════ -->
+    <section class="cta-section" aria-labelledby="cta-h">
+      <div class="container">
+        <div class="cta-inner reveal">
+          <p class="eyebrow" style="margin-bottom:16px;">¿Listo para empezar?</p>
+          <h2 class="cta-title" id="cta-h">El mejor momento para aprender IA es <span class="gtext">ahora</span></h2>
+          <p class="cta-desc">Únete a la primera generación y obtén el precio de fundador antes de que suba.</p>
+          <div class="cta-actions">
+            <a href="#precios" class="btn shiny-cta btn-lg">
+              <span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                Ver planes y precios
+              </span>
+            </a>
+            <a href="mailto:ian.nunez206@gmail.com" class="btn btn-outline btn-lg">Tengo preguntas</a>
+          </div>
+          <p class="cta-note">Pago 100% seguro · Acceso inmediato · Sin mensualidades</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer aria-label="Pie de página">
+    <div class="container">
+      <div class="footer-inner">
+        <p class="footer-logo gtext">IA Sin Límites</p>
+        <nav aria-label="Navegación del pie de página">
+          <ul class="footer-links">
+            <li><a href="#modulos">Módulos</a></li>
+            <li><a href="#precios">Precios</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="mailto:ian.nunez206@gmail.com">Contacto</a></li>
+          </ul>
+        </nav>
+        <p class="footer-copy">© 2025 IA Sin Límites · México</p>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /wrap -->
+
+<script>
+/* ══════════════════════════════════════════════════
+   GLOWY WAVES CANVAS — port of GlowyWavesHero
+══════════════════════════════════════════════════ */
+(function () {
+  const canvas = document.getElementById('bgCanvas');
+  const ctx = canvas.getContext('2d');
+
+  const WAVES = [
+    { offset: 0,              amplitude: 70, frequency: 0.003,  color: 'rgba(124,58,237,',  opacity: 0.45 },
+    { offset: Math.PI / 2,   amplitude: 90, frequency: 0.0026, color: 'rgba(99,102,241,',   opacity: 0.35 },
+    { offset: Math.PI,       amplitude: 60, frequency: 0.0034, color: 'rgba(37,99,235,',    opacity: 0.30 },
+    { offset: Math.PI * 1.5, amplitude: 80, frequency: 0.0022, color: 'rgba(167,139,250,',  opacity: 0.25 },
+    { offset: Math.PI * 2,   amplitude: 55, frequency: 0.004,  color: 'rgba(96,165,250,',   opacity: 0.20 },
+  ];
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MOUSE_INFLUENCE  = prefersReduced ? 10 : 65;
+  const INFLUENCE_RADIUS = prefersReduced ? 160 : 300;
+  const SMOOTHING        = prefersReduced ? 0.04 : 0.08;
+
+  let W, H, raf, time = 0;
+  const mouse  = { x: 0, y: 0 };
+  const target = { x: 0, y: 0 };
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = canvas.width  = window.innerWidth  * dpr;
+    H = canvas.height = window.innerHeight * dpr;
+    canvas.style.width  = window.innerWidth  + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    ctx.scale(dpr, dpr);
+    mouse.x = target.x = window.innerWidth  / 2;
+    mouse.y = target.y = window.innerHeight / 2;
+  }
+
+  function drawWave(wave) {
+    ctx.save();
+    ctx.beginPath();
+    const vW = window.innerWidth;
+    const vH = window.innerHeight;
+    for (let x = 0; x <= vW; x += 4) {
+      const dx = x - mouse.x;
+      const dy = vH / 2 - mouse.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const infl = Math.max(0, 1 - dist / INFLUENCE_RADIUS);
+      const mEff = infl * MOUSE_INFLUENCE * Math.sin(time * 0.001 + x * 0.01 + wave.offset);
+      const y = vH / 2
+        + Math.sin(x * wave.frequency + time * 0.002 + wave.offset) * wave.amplitude
+        + Math.sin(x * wave.frequency * 0.4 + time * 0.003) * (wave.amplitude * 0.45)
+        + mEff;
+      x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.lineWidth   = 2.5;
+    ctx.strokeStyle = wave.color + wave.opacity + ')';
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur  = 32;
+    ctx.shadowColor = wave.color + '0.6)';
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function tick() {
+    time++;
+    mouse.x += (target.x - mouse.x) * SMOOTHING;
+    mouse.y += (target.y - mouse.y) * SMOOTHING;
+
+    const vW = window.innerWidth, vH = window.innerHeight;
+    const grad = ctx.createLinearGradient(0, 0, 0, vH);
+    grad.addColorStop(0, '#060611');
+    grad.addColorStop(1, '#0a0a1e');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, vW, vH);
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur  = 0;
+    WAVES.forEach(drawWave);
+
+    raf = requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('resize', () => { cancelAnimationFrame(raf); resize(); tick(); });
+  window.addEventListener('mousemove', e => { target.x = e.clientX; target.y = e.clientY; });
+  window.addEventListener('mouseleave', () => {
+    target.x = window.innerWidth  / 2;
+    target.y = window.innerHeight / 2;
+  });
+
+  resize();
+  tick();
+})();
+
+/* ══════════════════════════════════════════════════
+   NAV — scroll detection
+══════════════════════════════════════════════════ */
+(function () {
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+})();
+
+/* ══════════════════════════════════════════════════
+   HAMBURGER
+══════════════════════════════════════════════════ */
+const navHam    = document.getElementById('navHam');
+const mobileMenu = document.getElementById('mobileMenu');
+
+navHam.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  navHam.classList.toggle('open', open);
+  navHam.setAttribute('aria-expanded', String(open));
+});
+
+function closeMobile() {
+  mobileMenu.classList.remove('open');
+  navHam.classList.remove('open');
+  navHam.setAttribute('aria-expanded', 'false');
+}
+
+/* ══════════════════════════════════════════════════
+   PRICING TOGGLE
+══════════════════════════════════════════════════ */
+function setPricing(mode) {
+  const pill     = document.getElementById('togglePill');
+  const btnU     = document.getElementById('btnUnico');
+  const btnC     = document.getElementById('btnCuotas');
+  const bPrice   = document.getElementById('basicPrice');
+  const bPeriod  = document.getElementById('basicPeriod');
+  const bSub     = document.getElementById('basicSub');
+  const bBtn     = document.getElementById('basicBtn');
+  const pPrice   = document.getElementById('premiumPrice');
+  const pPeriod  = document.getElementById('premiumPeriod');
+  const pSub     = document.getElementById('premiumSub');
+  const pBtn     = document.getElementById('premiumBtn');
+
+  function setLabel(btn, text) {
+    const span = btn.querySelector('span');
+    if (span) span.childNodes[0].textContent = text;
+    else btn.textContent = text;
+  }
+
+  if (mode === 'unico') {
+    btnU.setAttribute('aria-pressed', 'true');
+    btnC.setAttribute('aria-pressed', 'false');
+    pill.style.transform = 'translateX(0)';
+    pill.style.width     = btnU.offsetWidth + 'px';
+    bPrice.textContent   = '$1,490';
+    bPeriod.textContent  = 'MXN';
+    bSub.textContent     = '';
+    setLabel(bBtn, 'Comprar — $1,490 MXN');
+    pPrice.textContent   = '$2,990';
+    pPeriod.textContent  = 'MXN';
+    pSub.textContent     = '';
+    setLabel(pBtn, 'Comprar — $2,990 MXN');
+  } else {
+    btnU.setAttribute('aria-pressed', 'false');
+    btnC.setAttribute('aria-pressed', 'true');
+    pill.style.transform = 'translateX(' + btnU.offsetWidth + 'px)';
+    pill.style.width     = btnC.offsetWidth + 'px';
+    bPrice.textContent   = '$597';
+    bPeriod.textContent  = 'MXN / mes';
+    bSub.textContent     = '3 cuotas sin interés · Total $1,790';
+    setLabel(bBtn, 'Comprar — 3 × $597 MXN');
+    pPrice.textContent   = '$1,097';
+    pPeriod.textContent  = 'MXN / mes';
+    pSub.textContent     = '3 cuotas sin interés · Total $3,290';
+    setLabel(pBtn, 'Comprar — 3 × $1,097 MXN');
+  }
+}
+
+/* Init toggle pill width */
+window.addEventListener('load', () => {
+  const pill = document.getElementById('togglePill');
+  const btnU = document.getElementById('btnUnico');
+  pill.style.width = btnU.offsetWidth + 'px';
+});
+
+/* ══════════════════════════════════════════════════
+   FAQ ACCORDION
+══════════════════════════════════════════════════ */
+document.querySelectorAll('.faq-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    // close all
+    document.querySelectorAll('.faq-btn').forEach(b => {
+      b.setAttribute('aria-expanded', 'false');
+      document.getElementById(b.getAttribute('aria-controls')).classList.remove('open');
+    });
+    if (!expanded) {
+      btn.setAttribute('aria-expanded', 'true');
+      document.getElementById(btn.getAttribute('aria-controls')).classList.add('open');
+    }
+  });
+});
+
+
+/* ══════════════════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════════════════ */
+(function () {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+})();
+</script>
+</body>
+</html>
